@@ -1,0 +1,24 @@
+{
+  "name": "onesso-keycloak-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Four local apps that sign in through Keycloak, for testing SSO",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "node scripts/setup-env.js",
+    "kc:up": "docker compose --env-file config/apps.env -f config/docker-compose.yml up -d",
+    "kc:down": "docker compose --env-file config/apps.env -f config/docker-compose.yml down",
+    "kc:logs": "docker compose --env-file config/apps.env -f config/docker-compose.yml logs -f keycloak",
+    "start": "node --env-file=config/apps.env src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "jose": "^6.3.0",
+    "openid-client": "^6.9.1"
+  }
+}

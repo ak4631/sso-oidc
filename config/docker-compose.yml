@@ -1,0 +1,20 @@
+name: onesso-lab
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+    ports:
+      # Loopback only: dev mode runs over plain HTTP.
+      - "127.0.0.1:8080:8080"
+    extra_hosts:
+      # Lets Keycloak call the apps on your machine (back-channel logout).
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - keycloak-data:/opt/keycloak/data
+
+volumes:
+  keycloak-data:
